@@ -8,7 +8,8 @@ const questions = [
             {text: "Fourteen", correct: false},
         ]
     },
-        {
+        
+    {
         question: "Which is the tallest mountain in Kenya?",
         answers: [
             {text: "Mt. Kenya", correct: true},
@@ -17,7 +18,8 @@ const questions = [
             {text: "Mt. Everest", correct: false},
         ]
     },
-        {
+        
+    {
         question: "Which is the most popular phone brand?",
         answers: [
             {text: "Samsung", correct: true},
@@ -26,7 +28,8 @@ const questions = [
             {text: "Infinix", correct: false},
         ]
     },
-        {
+        
+    {
         question: "Does God exist?",
         answers: [
             {text: "Yes", correct: false},
@@ -37,8 +40,8 @@ const questions = [
     }
 ]; 
 
-const questionElement = document.getElementById("question");
-const answerButton = document.getElementById("answer-buttons");
+let questionElement = document.getElementById("question");
+const answerButtons = document.getElementById("answer-buttons");
 const nextButton = document.getElementById("next-btn");
 
 let currentQuestionIndex = 0;
@@ -52,19 +55,64 @@ function startQuiz() {
 }
 
 function showQuestion() {
-    let currentQuestion = questions[currentQuestionIndex];
+    resetState();
     let questionNo = currentQuestionIndex + 1;
-    questionElement.innerHTML = questionNo + "." + currentQuestion.question;
+    let currentQuestion = questions[currentQuestionIndex];
+    questionElement = questionNo + "." + currentQuestion.question;
 
     currentQuestion.answers.forEach(answer => {
         const button = document.createElement("button");
         console.log (button);
         button.innerHTML = answer.text;
         button.classList.add("btn");
-        answerButton.appendChild(button)
+        answerButtons.appendChild(button);
+        if(answer.correct) {
+            button.dataset.correct = answer.correct;
+        }
+
+        button.addEventListener("click", selectAnswer);
     })
 }
 
-startQuiz();
+function resetState() {
+    nextButton.style.display = "none";
+    while(answerButtons.firstChild) {
+        answerButtons.removeChild(answerButtons.firstChild)}
+}
 
- 
+function selectAnswer(e) {
+    const selectedBtn = e.target;
+    const isCorrect = selectedBtm.dataset.correct === "true";
+    if (isCorrect){
+        selectedBtn.classList.add("correct");
+    }
+    else {
+        selectedBtn.classList.add("incorrect");
+    }
+
+    Array.from(answerButtons.children).forEach(button => {
+        if(button.dataset.correct === true) {
+            button.classList.add("correct");
+        }
+        button.disabled = true;
+    })
+    nextButton.style.display = "block";
+}
+
+nextButton.addEventListener("click", () => {
+    if(currentQuestionIndex < questions.length) {
+        handleNextButton();
+    }
+    else {
+        startQuiz ();
+    }
+} )
+
+
+
+handleNextButton.addEventListener("click" , () => {
+
+})
+
+
+startQuiz();

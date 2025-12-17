@@ -1,12 +1,12 @@
-* {
-
-}
 
 body {
-
+    display: flex;
+    justify-content: center;
+    align-items: center;
 }
 
 .app {
+    border: 1px solid red;
 
 }
 
@@ -25,11 +25,23 @@ body {
 }
 
 .btn {
-
+    
     
 }
 
 .btn:hover {
 
-    
+
+}
+
+#next-btn {
+    background-color: antiquewhite;
+}
+
+.incorrect {
+    background-color: red;
+}
+
+.correct {
+    background-color: blue;
 }
