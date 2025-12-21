@@ -58,7 +58,7 @@ function showQuestion() {
     resetState();
     let questionNo = currentQuestionIndex + 1;
     let currentQuestion = questions[currentQuestionIndex];
-    questionElement = questionNo + "." + currentQuestion.question;
+    questionElement.innerHTML = questionNo + "." + currentQuestion.question;
 
     currentQuestion.answers.forEach(answer => {
         const button = document.createElement("button");
@@ -75,16 +75,17 @@ function showQuestion() {
 }
 
 function resetState() {
-    nextButton.style.display = "none";
+    // nextButton.style.display = "none";
     while(answerButtons.firstChild) {
         answerButtons.removeChild(answerButtons.firstChild)}
 }
 
 function selectAnswer(e) {
     const selectedBtn = e.target;
-    const isCorrect = selectedBtm.dataset.correct === "true";
+    const isCorrect = selectedBtn.dataset.correct === "true";
     if (isCorrect){
         selectedBtn.classList.add("correct");
+        score++;
     }
     else {
         selectedBtn.classList.add("incorrect");
@@ -96,8 +97,7 @@ function selectAnswer(e) {
         }
         button.disabled = true;
     })
-    nextButton.style.display = "block";
-}
+ }
 
 nextButton.addEventListener("click", () => {
     if(currentQuestionIndex < questions.length) {
@@ -108,11 +108,22 @@ nextButton.addEventListener("click", () => {
     }
 } )
 
+function handleNextButton() {
+    currentQuestionIndex ++;
+    if (currentQuestionIndex < questions.length){
+        showQuestion();
+    }
+    else {
+        showScore();
+    }
+} 
 
-
-handleNextButton.addEventListener("click" , () => {
-
-})
+function showScore () {
+    resetState();
+    questionElement.innerHTML = `You scored ${score} out of ${questions.length}!`
+    nextButton.innerHTML = `Play again!`
+    nextButton.style.display = "block";
+}
 
 
 startQuiz();

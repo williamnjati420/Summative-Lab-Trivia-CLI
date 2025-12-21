@@ -1,16 +1,16 @@
 
 body {
-    display: flex;
-    justify-content: center;
-    align-items: center;
+    background-color: gray;
 }
 
 .app {
-    border: 1px solid red;
-
+    background: darkslategrey;
+    border-radius: 10px;
+    border: 5px solid cadetblue;
 }
 
 .app h1 {
+     
 
 } 
 
@@ -20,8 +20,13 @@ body {
 }
 
 .quiz h2 {
-
+    color: aqua;
+    font-size: 25px; 
      
+}
+
+.answerbuttons{
+    display: grid;
 }
 
 .btn {
@@ -30,12 +35,14 @@ body {
 }
 
 .btn:hover {
-
+    background-color: blueviolet;
+    transition: 0.5s ease-out;
 
 }
 
 #next-btn {
-    background-color: antiquewhite;
+    background-color: blue;
+
 }
 
 .incorrect {
@@ -45,3 +52,5 @@ body {
 .correct {
     background-color: blue;
 }
+
+ 
